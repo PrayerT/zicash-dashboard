@@ -13,6 +13,7 @@ const AutoScale: React.FC<AutoScaleProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const updateScale = () => {
@@ -21,12 +22,18 @@ const AutoScale: React.FC<AutoScaleProps> = ({
       const containerWidth = window.innerWidth;
       const containerHeight = window.innerHeight;
 
-      // 计算缩放比例，确保内容完全可见
-      const scaleX = containerWidth / width;
-      const scaleY = containerHeight / height;
-      const newScale = Math.min(scaleX, scaleY, 1); // 最大不超过1倍
+      const mobile = containerWidth <= 768;
+      setIsMobile(mobile);
 
-      setScale(newScale);
+      if (mobile) {
+        setScale(1);
+      } else {
+        // 计算缩放比例，确保内容完全可见
+        const scaleX = containerWidth / width;
+        const scaleY = containerHeight / height;
+        const newScale = Math.min(scaleX, scaleY, 1); // 最大不超过1倍
+        setScale(newScale);
+      }
 
       // 延迟触发 ECharts resize 事件
       setTimeout(() => {
@@ -45,17 +52,17 @@ const AutoScale: React.FC<AutoScaleProps> = ({
   }, [width, height]);
 
   return (
-    <div 
+    <div
       ref={containerRef}
       style={{
-        width: `${width}px`,
-        height: `${height}px`,
-        transform: `scale(${scale})`,
+        width: isMobile ? '100%' : `${width}px`,
+        height: isMobile ? 'auto' : `${height}px`,
+        transform: isMobile ? 'none' : `scale(${scale})`,
         transformOrigin: 'top left',
         position: 'relative',
         margin: '0 auto',
         minHeight: '100vh',
-        overflow: 'auto'
+        overflow: isMobile ? 'visible' : 'auto'
       }}
     >
       {children}

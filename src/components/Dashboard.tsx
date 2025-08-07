@@ -59,7 +59,7 @@ const Dashboard: React.FC = () => {
   };
 
   const FilterBar = () => (
-    <div className="flex items-center justify-between mb-6">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
       {/* 左侧：面包屑导航 */}
       <div className="flex items-center space-x-2 text-sm text-deep-blue-200">
         <span>全国</span>
@@ -115,7 +115,7 @@ const Dashboard: React.FC = () => {
   );
 
   return (
-    <div className="w-full h-screen overflow-hidden bg-radial-blue relative">
+    <div className="w-full min-h-screen overflow-auto md:overflow-hidden bg-radial-blue relative">
       {/* 背景装饰 */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-0 w-96 h-96 bg-deep-blue-400 rounded-full blur-3xl" />
@@ -136,7 +136,7 @@ const Dashboard: React.FC = () => {
           <FilterBar />
 
           {/* 顶部 KPI 卡片 - 6列 */}
-          <div className="grid grid-cols-6 gap-3 h-32">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 md:h-32">
             {kpis.map((kpi, index) => (
               <KpiCard
                 key={index}
@@ -157,11 +157,11 @@ const Dashboard: React.FC = () => {
           </div>
 
           {/* 主内容区域 - 统一网格布局 */}
-          <div className="grid grid-cols-12 gap-3 h-[670px]">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:h-[670px]">
             {/* 左栏 - 3列 */}
-            <div className="col-span-3 flex flex-col justify-between h-full">
+            <div className="col-span-12 md:col-span-3 flex flex-col justify-between h-full">
               {/* 功能使用 Top10 */}
-              <Panel title="功能使用 Top 10" className="h-[315px]">
+              <Panel title="功能使用 Top 10" className="h-auto md:h-[315px]">
                 <PieTop10
                   data={featureTop10}
                   onFeatureClick={(featureName) => {
@@ -171,7 +171,7 @@ const Dashboard: React.FC = () => {
               </Panel>
 
               {/* 州排行条 */}
-              <Panel title={`${getMetricLabel(dashboardState.selectedMetric)}排行`} className="h-[315px]">
+              <Panel title={`${getMetricLabel(dashboardState.selectedMetric)}排行`} className="h-auto md:h-[315px]">
                 <RankList
                   data={rankRows}
                   onItemClick={handleStateClick}
@@ -181,11 +181,11 @@ const Dashboard: React.FC = () => {
             </div>
 
             {/* 中栏 - 6列 */}
-            <div className="col-span-6 flex flex-col justify-between h-full">
+            <div className="col-span-12 md:col-span-6 flex flex-col justify-between h-full">
               {/* 地图区域 */}
               <Panel
                 title="墨西哥分州热力地图"
-                className="h-[450px]"
+                className="h-auto md:h-[450px]"
                 actions={
                   <div className="text-sm text-deep-blue-200">
                     当前指标: {getMetricLabel(dashboardState.selectedMetric)}
@@ -203,7 +203,7 @@ const Dashboard: React.FC = () => {
               </Panel>
 
               {/* 底部 - 分组柱状图 */}
-              <Panel title="分州对比（客户量/订单量/GMV）" className="h-[200px]">
+              <Panel title="分州对比（客户量/订单量/GMV）" className="h-auto md:h-[200px]">
                 <GroupBar
                   data={groupBar}
                   onStateClick={handleStateClick}
@@ -213,9 +213,9 @@ const Dashboard: React.FC = () => {
             </div>
 
             {/* 右栏 - 3列 */}
-            <div className="col-span-3 flex flex-col justify-between h-full">
+            <div className="col-span-12 md:col-span-3 flex flex-col justify-between h-full">
               {/* 平台合作商户 */}
-              <Panel title="平台合作商户" className="h-[315px]">
+              <Panel title="平台合作商户" className="h-auto md:h-[315px]">
                 <BarVendors
                   data={vendorsByCategory}
                   onCategoryClick={(category) => {
@@ -228,7 +228,7 @@ const Dashboard: React.FC = () => {
               </Panel>
 
               {/* 预警榜 */}
-              <Panel title="预警榜/风控提示" className="h-[315px]">
+              <Panel title="预警榜/风控提示" className="h-auto md:h-[315px]">
                 <AlertList
                   data={alerts}
                   onAlertClick={handleStateClick}
