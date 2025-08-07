@@ -16,10 +16,11 @@ const Panel: React.FC<PanelProps> = ({
   actions
 }) => {
   return (
-    <div 
+    <div
       className={`
-        relative overflow-hidden rounded-xl border border-white/10 bg-deep-blue-700/60 
+        relative overflow-hidden rounded-xl border border-white/10 bg-deep-blue-700/60
         shadow-lg backdrop-blur-sm transition-all duration-300 hover:border-white/15
+        flex flex-col
         ${className}
       `}
     >
@@ -35,7 +36,7 @@ const Panel: React.FC<PanelProps> = ({
         </div>
       )}
       
-      <div className={noPadding ? '' : 'p-3'}>
+      <div className={`flex-1 ${noPadding ? '' : 'p-3'} overflow-hidden`}>
         {children}
       </div>
     </div>

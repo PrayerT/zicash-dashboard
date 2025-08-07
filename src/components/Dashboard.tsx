@@ -159,17 +159,17 @@ const Dashboard: React.FC = () => {
           {/* 主内容区域 - 统一网格布局 */}
           <div className="grid grid-cols-12 gap-3 h-[670px]">
             {/* 左栏 - 3列 */}
-            <div className="col-span-3 space-y-3">
+            <div className="col-span-3 flex flex-col justify-between h-full">
               {/* 功能使用 Top10 */}
               <Panel title="功能使用 Top 10" className="h-[315px]">
-                <PieTop10 
+                <PieTop10
                   data={featureTop10}
                   onFeatureClick={(featureName) => {
                     console.log('Feature clicked:', featureName);
                   }}
                 />
               </Panel>
-              
+
               {/* 州排行条 */}
               <Panel title={`${getMetricLabel(dashboardState.selectedMetric)}排行`} className="h-[315px]">
                 <RankList
@@ -181,10 +181,10 @@ const Dashboard: React.FC = () => {
             </div>
 
             {/* 中栏 - 6列 */}
-            <div className="col-span-6 flex flex-col space-y-3">
+            <div className="col-span-6 flex flex-col justify-between h-full">
               {/* 地图区域 */}
-              <Panel 
-                title="墨西哥分州热力地图" 
+              <Panel
+                title="墨西哥分州热力地图"
                 className="h-[450px]"
                 actions={
                   <div className="text-sm text-deep-blue-200">
@@ -201,7 +201,7 @@ const Dashboard: React.FC = () => {
                   />
                 </ErrorBoundary>
               </Panel>
-              
+
               {/* 底部 - 分组柱状图 */}
               <Panel title="分州对比（客户量/订单量/GMV）" className="h-[200px]">
                 <GroupBar
@@ -213,7 +213,7 @@ const Dashboard: React.FC = () => {
             </div>
 
             {/* 右栏 - 3列 */}
-            <div className="col-span-3 space-y-3">
+            <div className="col-span-3 flex flex-col justify-between h-full">
               {/* 平台合作商户 */}
               <Panel title="平台合作商户" className="h-[315px]">
                 <BarVendors
@@ -226,7 +226,7 @@ const Dashboard: React.FC = () => {
                   }}
                 />
               </Panel>
-              
+
               {/* 预警榜 */}
               <Panel title="预警榜/风控提示" className="h-[315px]">
                 <AlertList
