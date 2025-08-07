@@ -65,7 +65,18 @@ const MapMexico: React.FC<MapMexicoProps> = ({
         setIsLoading(true);
         const response = await fetch('/maps/mexico-states.json');
         const geoJson = await response.json();
-        
+        if (Array.isArray(geoJson.features)) {
+          geoJson.features.forEach((f: any) => {
+            if (f.properties) {
+              if (Array.isArray(f.properties.name)) {
+                f.properties.name = f.properties.name[0];
+              }
+              if (Array.isArray(f.properties.code)) {
+                f.properties.code = f.properties.code[0];
+              }
+            }
+          });
+        }
         echarts.registerMap('mexico', geoJson);
         setMapRegistered(true);
         setIsLoading(false);
